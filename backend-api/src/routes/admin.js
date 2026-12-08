@@ -4,6 +4,7 @@ import { pool } from '../db.js';
 import { requireAdmin } from '../auth.js';
 import { ORDER_STATUSES, updateOrderSchema, parseBody } from '../validation.js';
 import { formatDateTime } from '../time.js';
+import { config } from '../config.js';
 
 const router = Router();
 router.use(requireAdmin);
@@ -42,7 +43,7 @@ router.get('/orders', async (req, res) => {
     const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     const page = Math.min(Math.max(1, Number.parseInt(req.query.page, 10) || 1), pages);
     const [orders] = await pool.query(
-        `SELECT id, code, first_name, last_name, phone, quantity, total, payment_method, autograph, status, created_at
+        `SELECT id, code, first_name, last_name, phone, email, quantity, total, currency, format, payment_method, payment_status, autograph, status, created_at
          FROM orders ${whereSql} ORDER BY id DESC LIMIT ? OFFSET ?`,
         [...params, PAGE_SIZE, (page - 1) * PAGE_SIZE]
     );
@@ -51,7 +52,10 @@ router.get('/orders', async (req, res) => {
     const [countRows] = await pool.query('SELECT status, COUNT(*) AS c FROM orders GROUP BY status');
     for (const row of countRows) counts[row.status] = Number(row.c);
     const [[stats]] = await pool.query(
-        "SELECT COALESCE(SUM(quantity), 0) AS books, COALESCE(SUM(total), 0) AS amount FROM orders WHERE status <> 'cancelled'"
+        `SELECT COALESCE(SUM(CASE WHEN format = 'fizic' THEN quantity ELSE 0 END), 0) AS books,
+                COALESCE(SUM(CASE WHEN format = 'online' THEN quantity ELSE 0 END), 0) AS ebooks,
+                COALESCE(SUM(total), 0) AS amount
+         FROM orders WHERE status <> 'cancelled' AND payment_status NOT IN ('pending', 'failed')`
     );
 
     res.json({
@@ -60,7 +64,7 @@ router.get('/orders', async (req, res) => {
         pages,
         total: Number(total),
         counts,
-        stats: { books: Number(stats.books), amount: Number(stats.amount) }
+        stats: { books: Number(stats.books), ebooks: Number(stats.ebooks), amount: Number(stats.amount), currency: config.currency }
     });
 });
 
@@ -72,12 +76,14 @@ router.get('/orders/export.csv', async (_req, res) => {
         if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // Excel nu interpretează valoarea ca formulă
         return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     };
-    const header = ['Nr. comandă', 'Data', 'Status', 'Prenume', 'Nume', 'Telefon', 'Email', 'Adresă', 'Cantitate', 'Preț/buc', 'Livrare', 'Total', 'Plată', 'Autograf'];
+    const header = ['Nr. comandă', 'Data', 'Status', 'Varianta', 'Prenume', 'Nume', 'Telefon', 'Email', 'Adresă', 'Cantitate', 'Preț/buc', 'Livrare', 'Total', 'Monedă', 'Metodă de plată', 'Plată', 'Autograf'];
+    const PAYMENT_LABELS = { unpaid: 'neîncasată', pending: 'în așteptare', paid: 'plătită', failed: 'eșuată' };
     const lines = [
         header,
         ...rows.map((o) => [
-            o.code, formatDateTime(o.created_at), STATUS_LABELS[o.status], o.first_name, o.last_name, o.phone, o.email, o.address,
-            o.quantity, o.unit_price, o.shipping, o.total, o.payment_method, o.autograph
+            o.code, formatDateTime(o.created_at), STATUS_LABELS[o.status], o.format === 'online' ? 'online (PDF)' : 'fizică', o.first_name,
+            o.last_name, o.phone, o.email, o.address, o.quantity, o.unit_price, o.shipping, o.total, o.currency, o.payment_method,
+            PAYMENT_LABELS[o.payment_status] || o.payment_status, o.autograph
         ])
     ].map((r) => r.map(cell).join(';'));
     const date = new Date().toISOString().slice(0, 10);
@@ -102,9 +108,16 @@ router.get('/orders/:id', async (req, res) => {
     const [events] = await pool.query('SELECT * FROM order_events WHERE order_id = ? ORDER BY id DESC', [id]);
     const [[prev]] = await pool.query('SELECT id FROM orders WHERE id < ? ORDER BY id DESC LIMIT 1', [id]);
     const [[next]] = await pool.query('SELECT id FROM orders WHERE id > ? ORDER BY id ASC LIMIT 1', [id]);
-    const { ip, user_agent, ...rest } = order; // eslint-disable-line no-unused-vars
+    const { ip, user_agent, download_token, ...rest } = order; // eslint-disable-line no-unused-vars
     res.json({
-        order: { ...rest, createdAt: formatDateTime(order.created_at) },
+        order: {
+            ...rest,
+            createdAt: formatDateTime(order.created_at),
+            paidAt: formatDateTime(order.paid_at),
+            downloadExpiresAt: formatDateTime(order.download_expires_at),
+            hasDownload: Boolean(download_token),
+            maxDownloads: config.maxDownloads
+        },
         events: events.map((e) => ({ ...e, createdAt: formatDateTime(e.created_at) })),
         prevId: prev?.id ?? null,
         nextId: next?.id ?? null

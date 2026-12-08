@@ -2,31 +2,52 @@ import { z } from 'zod';
 import { config } from './config.js';
 
 export const ORDER_STATUSES = ['new', 'confirmed', 'paid', 'shipped', 'delivered', 'cancelled'];
-export const PAYMENT_METHODS = ['Transfer bancar', 'Plată online', 'Plata la livrare'];
+export const CARD_PAYMENT = 'Card online';
+export const PAYMENT_METHODS = [CARD_PAYMENT, 'Plata la livrare', 'Transfer bancar'];
+export const FORMATS = ['fizic', 'online'];
 
 // Aceleași reguli și mesaje ca în formularul de comandă.
 const nameField = (message) => z.string().trim().min(1, message).max(80).regex(/^[\p{L} '-]+$/u, message);
 const emailField = z.string().trim().toLowerCase().pipe(z.email('Te rugăm să introduci o adresă de email validă')).pipe(z.string().max(255));
+const phoneRegex = /^\+?[0-9]{9,15}$/;
+const cleanPhone = (v) => String(v ?? '').replace(/[\s\-().]/g, '');
 
-export const orderSchema = z.object({
-    prenume: nameField('Te rugăm să introduci un prenume valid (doar litere)'),
-    nume: nameField('Te rugăm să introduci un nume valid (doar litere)'),
-    email: emailField,
-    telefon: z
-        .string()
-        .transform((v) => v.replace(/[\s\-().]/g, ''))
-        .pipe(z.string().regex(/^\+?[0-9]{9,15}$/, 'Te rugăm să introduci un număr de telefon valid (9-15 cifre)')),
-    adresa: z.string().trim().min(10, 'Te rugăm să introduci o adresă completă (minimum 10 caractere)').max(1000),
-    cantitate: z.coerce
-        .number({ message: 'Te rugăm să selectezi o cantitate validă' })
-        .int('Te rugăm să selectezi o cantitate validă')
-        .min(1, 'Te rugăm să selectezi o cantitate validă')
-        .max(config.maxQuantity, `Pentru mai mult de ${config.maxQuantity} de exemplare, scrie-ne direct.`),
-    plata: z.enum(PAYMENT_METHODS, { message: 'Te rugăm să selectezi o metodă de plată' }),
-    autograf: z.enum(['Da', 'Nu'], { message: 'Te rugăm să selectezi dacă dorești autograf' }),
-    // câmp-capcană pentru roboți: oamenii nu îl văd
-    website: z.string().optional()
-});
+/**
+ * Cartea fizică cere telefon, adresă, cantitate și autograf.
+ * Cartea online (PDF) cere doar numele și emailul, se plătește doar cu cardul și are cantitatea 1.
+ */
+export const orderSchema = z
+    .object({
+        format: z.enum(FORMATS, { message: 'Te rugăm să alegi varianta cărții' }),
+        prenume: nameField('Te rugăm să introduci un prenume valid (doar litere)'),
+        nume: nameField('Te rugăm să introduci un nume valid (doar litere)'),
+        email: emailField,
+        telefon: z.string().optional().transform(cleanPhone),
+        adresa: z.string().optional().transform((v) => String(v ?? '').trim()),
+        cantitate: z.union([z.string(), z.number()]).optional(),
+        plata: z.enum(PAYMENT_METHODS, { message: 'Te rugăm să selectezi o metodă de plată' }),
+        autograf: z.string().optional(),
+        // câmp-capcană pentru roboți: oamenii nu îl văd
+        website: z.string().optional()
+    })
+    .superRefine((d, ctx) => {
+        const issue = (path, message) => ctx.addIssue({ code: 'custom', path: [path], message });
+        if (d.format === 'online') {
+            if (d.plata !== CARD_PAYMENT) issue('plata', 'Cartea online se plătește cu cardul');
+            return;
+        }
+        if (!phoneRegex.test(d.telefon)) issue('telefon', 'Te rugăm să introduci un număr de telefon valid (9-15 cifre)');
+        if (d.adresa.length < 10 || d.adresa.length > 1000) issue('adresa', 'Te rugăm să introduci o adresă completă (minimum 10 caractere)');
+        const qty = Number(d.cantitate);
+        if (!Number.isInteger(qty) || qty < 1) issue('cantitate', 'Te rugăm să selectezi o cantitate validă');
+        else if (qty > config.maxQuantity) issue('cantitate', `Pentru mai mult de ${config.maxQuantity} de exemplare, scrie-ne direct.`);
+        if (!['Da', 'Nu'].includes(d.autograf)) issue('autograf', 'Te rugăm să selectezi dacă dorești autograf');
+    })
+    .transform((d) =>
+        d.format === 'online'
+            ? { ...d, telefon: '', adresa: '', cantitate: 1, autograf: 'Nu' }
+            : { ...d, cantitate: Number(d.cantitate) }
+    );
 
 export const loginSchema = z.object({
     email: z.string().trim().toLowerCase().min(1, 'Introdu emailul.').max(255),

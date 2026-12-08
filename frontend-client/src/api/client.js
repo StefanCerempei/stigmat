@@ -40,6 +40,8 @@ async function request(path, { method = 'GET', body } = {}) {
 export const api = {
     pricing: () => request('/pricing'),
     createOrder: (payload) => request('/orders', { method: 'POST', body: payload }),
+    orderPayment: (code, sessionId) =>
+        request(`/orders/${encodeURIComponent(code)}/payment?session_id=${encodeURIComponent(sessionId)}`),
 
     me: () => request('/auth/me'),
     login: (email, password) => request('/auth/login', { method: 'POST', body: { email, password } }),

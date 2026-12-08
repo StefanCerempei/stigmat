@@ -16,6 +16,9 @@ import { ensureFrontendBuilt, frontendBuildState } from './src/frontendBuild.js'
 import authRoutes from './src/routes/auth.js';
 import orderRoutes from './src/routes/orders.js';
 import adminRoutes from './src/routes/admin.js';
+import stripeWebhookRoutes from './src/routes/stripeWebhook.js';
+import { stripe } from './src/stripe.js';
+import { ebookAvailable } from './src/downloads.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '../frontend-client/dist');
@@ -51,6 +54,8 @@ app.use((req, res, next) => {
     next();
 });
 
+// Webhook-ul Stripe are nevoie de corpul brut (verificarea semnăturii), deci e înainte de express.json().
+app.use('/api/stripe/webhook', stripeWebhookRoutes);
 app.use(express.json({ limit: '20kb' }));
 app.use(cookieParser());
 app.use('/api', (_req, res, next) => {
@@ -68,7 +73,16 @@ app.get('/api/health', async (_req, res) => {
     try {
         await pool.query('SELECT 1');
         dbError = null;
-        res.json({ ok: true, db: 'connected', email: mailEnabled, version: APP_VERSION, frontend: frontendBuildState().state });
+        res.json({
+            ok: true,
+            db: 'connected',
+            version: APP_VERSION,
+            frontend: frontendBuildState().state,
+            email: mailEnabled,
+            stripe: Boolean(stripe),
+            stripeWebhook: Boolean(stripe && config.stripeWebhookSecret),
+            ebook: ebookAvailable()
+        });
     } catch (err) {
         dbError = err.code || 'UNKNOWN';
         console.error(`[stigmat] Health: baza de date nu răspunde (${dbError}) la ${config.db.host}:${config.db.port}`);

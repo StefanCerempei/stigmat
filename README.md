@@ -12,9 +12,13 @@ Express servește și API-ul (`/api/...`), și site-ul React compilat (`frontend
 
 ## Ce face
 
-- Formularul de comandă trimite la `POST /api/orders`. Serverul validează datele, calculează totalul
-  (prețul nu se ia din browser), salvează comanda în MySQL și o numerotează (`STG-2026-0001`).
-  Clientul ajunge pe pagina de mulțumire cu numărul comenzii.
+- Formularul de comandă: cartea **fizică** sau **online (PDF)**, 50 lei (din `BOOK_PRICE` / `EBOOK_PRICE`).
+  Serverul validează datele, calculează totalul (prețul nu se ia din browser), salvează comanda în MySQL
+  și o numerotează (`STG-2026-0001`).
+- **Plata cu cardul prin Stripe Checkout.** Cartea online se plătește doar cu cardul; cea fizică și ramburs sau transfer.
+  Plata se confirmă prin webhook (`/api/stripe/webhook`) și la întoarcerea clientului pe pagina de mulțumire.
+- **Cartea online:** după plată, clientul primește un link unic de descărcare (pe pagină și pe email), valabil
+  30 de zile / 10 descărcări. PDF-ul stă în `backend-api/private/` (nu e public și **nu e în git**).
 - Anti-spam: câmp ascuns pentru roboți și maxim 5 comenzi / 10 minute de pe același IP.
 - **CRM (`/admin`)**, doar cu login:
   - lista comenzilor, cu filtre pe status, căutare (nume, telefon, email, nr.) și statistici;
@@ -61,6 +65,19 @@ Separat: `npm run dev:api` și `npm run dev:web`.
 5. Intră la `https://stigmat.shop/admin` cu emailul și parola din pasul 3, apoi schimbă parola din *Parola*.
 
 Comenzile vechi din Formspree nu se mută automat; CRM-ul începe cu comenzile noi.
+
+## Stripe
+
+1. Cont pe [dashboard.stripe.com](https://dashboard.stripe.com). Lasă activ **Test mode** până verifici totul.
+2. *Developers → API keys*: copiază **Secret key** (`sk_test_...`) în `STRIPE_SECRET_KEY`.
+3. *Developers → Webhooks → Add endpoint*: URL `https://<domeniu>/api/stripe/webhook`, evenimente
+   `checkout.session.completed` și `checkout.session.async_payment_succeeded`. Copiază **Signing secret**
+   (`whsec_...`) în `STRIPE_WEBHOOK_SECRET`.
+4. Setează `APP_URL` (ex. `https://stigmat.shop`) și repornește aplicația. `/api/health` trebuie să arate
+   `"stripe": true, "stripeWebhook": true, "ebook": true`.
+5. Test cu cardul `4242 4242 4242 4242`, orice dată viitoare și orice CVC.
+6. Pentru plăți reale: activează contul în Stripe, apoi înlocuiește cheile `sk_test_` / `whsec_` cu cele live
+   (webhook-ul se creează din nou în modul live).
 
 ## Structură
 

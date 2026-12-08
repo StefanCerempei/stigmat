@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import { ORDER_STATUSES, statusLabel, formatMdl } from '../utils/orderStatus';
+import { ORDER_STATUSES, statusLabel, formatMoney, formatLabel, PAYMENT_STATUS_LABELS } from '../utils/orderStatus';
 import { StatusBadge } from './AdminLayout';
 
 export default function AdminOrderDetail() {
@@ -80,21 +80,31 @@ export default function AdminOrderDetail() {
                     <h2>Client</h2>
                     <dl>
                         <dt>Nume</dt><dd>{order.first_name} {order.last_name}</dd>
-                        <dt>Telefon</dt><dd><a href={`tel:${order.phone}`}>{order.phone}</a></dd>
+                        {order.phone && (<><dt>Telefon</dt><dd><a href={`tel:${order.phone}`}>{order.phone}</a></dd></>)}
                         <dt>Email</dt>
                         <dd><a href={`mailto:${order.email}?subject=${encodeURIComponent(`Comanda ${order.code} – Stigmat`)}`}>{order.email}</a></dd>
-                        <dt>Adresă de livrare</dt><dd className="pre">{order.address}</dd>
+                        {order.format !== 'online' && (<><dt>Adresă de livrare</dt><dd className="pre">{order.address}</dd></>)}
                     </dl>
                 </div>
 
                 <div className="panel">
                     <h2>Comandă</h2>
                     <dl>
-                        <dt>Cantitate</dt><dd>{order.quantity} × {formatMdl(order.unit_price)}</dd>
-                        <dt>Livrare</dt><dd>{order.shipping === 0 ? 'Gratuită' : formatMdl(order.shipping)}</dd>
-                        <dt>Total</dt><dd className="total">{formatMdl(order.total)}</dd>
+                        <dt>Varianta</dt><dd>{formatLabel(order.format)}</dd>
+                        <dt>Cantitate</dt><dd>{order.quantity} × {formatMoney(order.unit_price, order.currency)}</dd>
+                        {order.format !== 'online' && (<><dt>Livrare</dt><dd>{order.shipping === 0 ? 'Gratuită' : formatMoney(order.shipping, order.currency)}</dd></>)}
+                        <dt>Total</dt><dd className="total">{formatMoney(order.total, order.currency)}</dd>
                         <dt>Metodă de plată</dt><dd>{order.payment_method}</dd>
-                        <dt>Autograf</dt><dd>{order.autograph}</dd>
+                        <dt>Plată</dt>
+                        <dd>
+                            <span className={`pay pay-${order.payment_status}`}>{PAYMENT_STATUS_LABELS[order.payment_status]}</span>
+                            {order.paidAt && <span className="muted"> · {order.paidAt}</span>}
+                        </dd>
+                        {order.stripe_payment_intent && (<><dt>Stripe</dt><dd className="muted">{order.stripe_payment_intent}</dd></>)}
+                        {order.format === 'online' && order.hasDownload && (
+                            <><dt>Descărcări</dt><dd>{order.download_count} din {order.maxDownloads} · link valabil până pe {order.downloadExpiresAt}</dd></>
+                        )}
+                        {order.format !== 'online' && (<><dt>Autograf</dt><dd>{order.autograph}</dd></>)}
                     </dl>
                 </div>
 

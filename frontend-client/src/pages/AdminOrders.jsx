@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client';
-import { ORDER_STATUSES, statusLabel, formatMdl } from '../utils/orderStatus';
+import { ORDER_STATUSES, statusLabel, formatMoney, formatLabel, PAYMENT_STATUS_LABELS } from '../utils/orderStatus';
 import { StatusBadge } from './AdminLayout';
 
 export default function AdminOrders() {
@@ -41,8 +41,14 @@ export default function AdminOrders() {
             <section className="stats">
                 <div className="stat"><span className="stat-num">{data.counts.new}</span><span className="stat-label">comenzi noi</span></div>
                 <div className="stat"><span className="stat-num">{toShip}</span><span className="stat-label">de expediat</span></div>
-                <div className="stat"><span className="stat-num">{data.stats.books}</span><span className="stat-label">exemplare comandate</span></div>
-                <div className="stat"><span className="stat-num">{formatMdl(data.stats.amount)}</span><span className="stat-label">valoare (fără anulate)</span></div>
+                <div className="stat">
+                    <span className="stat-num">{data.stats.books} + {data.stats.ebooks}</span>
+                    <span className="stat-label">exemplare fizice + cărți online</span>
+                </div>
+                <div className="stat">
+                    <span className="stat-num">{formatMoney(data.stats.amount, data.stats.currency)}</span>
+                    <span className="stat-label">valoare (fără anulate și neplătite cu cardul)</span>
+                </div>
             </section>
 
             <div className="panel">
@@ -81,8 +87,8 @@ export default function AdminOrders() {
                             <table className="orders">
                                 <thead>
                                     <tr>
-                                        <th>Nr.</th><th>Data</th><th>Client</th><th>Telefon</th><th className="num">Buc.</th>
-                                        <th className="num">Total</th><th>Plată</th><th>Autograf</th><th>Status</th>
+                                        <th>Nr.</th><th>Data</th><th>Client</th><th>Varianta</th><th>Contact</th><th className="num">Buc.</th>
+                                        <th className="num">Total</th><th>Plată</th><th>Status</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -91,11 +97,17 @@ export default function AdminOrders() {
                                             <td><Link to={`/admin/comenzi/${o.id}`} className="order-no">{o.code}</Link></td>
                                             <td className="nowrap">{o.createdAt}</td>
                                             <td>{o.first_name} {o.last_name}</td>
-                                            <td className="nowrap"><a href={`tel:${o.phone}`}>{o.phone}</a></td>
+                                            <td>{formatLabel(o.format)}{o.format !== 'online' && o.autograph === 'Da' ? ' · autograf' : ''}</td>
+                                            <td className="nowrap">
+                                                {o.phone ? <a href={`tel:${o.phone}`}>{o.phone}</a> : <a href={`mailto:${o.email}`}>{o.email}</a>}
+                                            </td>
                                             <td className="num">{o.quantity}</td>
-                                            <td className="num nowrap">{formatMdl(o.total)}</td>
-                                            <td>{o.payment_method}</td>
-                                            <td>{o.autograph}</td>
+                                            <td className="num nowrap">{formatMoney(o.total, o.currency)}</td>
+                                            <td>
+                                                {o.payment_method}
+                                                <br />
+                                                <span className={`pay pay-${o.payment_status}`}>{PAYMENT_STATUS_LABELS[o.payment_status]}</span>
+                                            </td>
                                             <td><StatusBadge status={o.status}>{statusLabel(o.status)}</StatusBadge></td>
                                         </tr>
                                     ))}

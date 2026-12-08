@@ -194,5 +194,12 @@ body.page-admin .tl-meta { font-size: 0.8rem; color: var(--muted); margin-bottom
   body.page-admin dl { grid-template-columns: 1fr; gap: 0.1rem; }
   body.page-admin dd { margin-bottom: 0.6rem; }
   body.page-admin .search { max-width: none; }
-  body.page-admin .orders th:nth-child(7), body.page-admin .orders td:nth-child(7), body.page-admin .orders th:nth-child(8), body.page-admin .orders td:nth-child(8) { display: none; }
+  body.page-admin .orders th:nth-child(4), body.page-admin .orders td:nth-child(4), body.page-admin .orders th:nth-child(6), body.page-admin .orders td:nth-child(6) { display: none; }
 }
+
+/* Starea plății */
+body.page-admin .pay { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.05rem 0.55rem; border-radius: 40px; white-space: nowrap; }
+body.page-admin .pay-unpaid { background: #f3eef0; color: #8a6f78; }
+body.page-admin .pay-pending { background: #fff1d6; color: #8a5a00; }
+body.page-admin .pay-paid { background: #dcefe2; color: #1e6b3a; }
+body.page-admin .pay-failed { background: #fde4e4; color: #9b1c1c; }

@@ -43,10 +43,25 @@ export const config = {
     adminEmail: process.env.ADMIN_EMAIL?.trim().toLowerCase() || null,
     adminPassword: process.env.ADMIN_PASSWORD || null,
 
-    // Prețuri în MDL. Totalul se calculează mereu pe server.
-    bookPrice: Number(process.env.BOOK_PRICE) || 160,
-    shippingPrice: Number(process.env.SHIPPING_PRICE) || 0,
+    // Prețuri (în lei, RON). Totalul se calculează mereu pe server.
+    bookPrice: Number(process.env.BOOK_PRICE) || 50, // cartea fizică
+    ebookPrice: Number(process.env.EBOOK_PRICE) || Number(process.env.BOOK_PRICE) || 50, // cartea online (PDF)
+    shippingPrice: Number(process.env.SHIPPING_PRICE) || 0, // doar pentru cartea fizică
+    currency: (process.env.CURRENCY || 'RON').trim().toUpperCase(),
     maxQuantity: 50,
+
+    // Opțional — plata cu cardul prin Stripe Checkout. Fără cheie, plata cu cardul (și cartea online) nu e disponibilă.
+    stripeSecretKey: process.env.STRIPE_SECRET_KEY?.trim() || null,
+    // Signing secret al webhook-ului (whsec_...). Endpoint: https://<domeniu>/api/stripe/webhook
+    stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET?.trim() || null,
+
+    // Cartea online: fișierul PDF de pe server (NU în folderul public) și regulile linkului de descărcare.
+    ebookFile: process.env.EBOOK_FILE?.trim() || 'backend-api/private/stigmat.pdf',
+    downloadDays: Number(process.env.DOWNLOAD_DAYS) || 30,
+    maxDownloads: Number(process.env.MAX_DOWNLOADS) || 10,
+
+    // Adresa publică a site-ului (pentru întoarcerea din Stripe și linkurile din emailuri)
+    appUrl: (process.env.APP_URL?.trim() || '').replace(/\/$/, ''),
 
     // Fusul orar în care afișăm datele (în baza de date se salvează în UTC).
     timezone: 'Europe/Chisinau',
