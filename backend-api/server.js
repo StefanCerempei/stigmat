@@ -12,6 +12,7 @@ import { config, configOk, configProblems } from './src/config.js';
 import { pool, migrate } from './src/db.js';
 import { loadUser } from './src/auth.js';
 import { mailEnabled, verifyMailer } from './src/mailer.js';
+import { ensureFrontendBuilt, frontendBuildState } from './src/frontendBuild.js';
 import authRoutes from './src/routes/auth.js';
 import orderRoutes from './src/routes/orders.js';
 import adminRoutes from './src/routes/admin.js';
@@ -91,27 +92,38 @@ app.get('/index.html', (_req, res) => res.redirect(301, '/'));
 // Site-ul React
 const APP_ROUTES = [/^\/$/, /^\/comanda\/?$/, /^\/multumim\/?$/, /^\/admin(\/.*)?$/];
 
-if (fs.existsSync(distDir)) {
-    app.use(
-        express.static(distDir, {
-            index: false,
-            setHeaders(res, filePath) {
-                if (filePath.includes(`${path.sep}assets${path.sep}`)) {
-                    res.set('Cache-Control', 'public, max-age=31536000, immutable');
-                }
-            }
-        })
-    );
-    const indexFile = path.join(distDir, 'index.html');
-    app.get(/.*/, (req, res) => {
-        const known = APP_ROUTES.some((r) => r.test(req.path));
-        if (req.path.startsWith('/admin')) res.set('X-Robots-Tag', 'noindex, nofollow');
-        res.set('Cache-Control', 'no-cache');
-        res.status(known ? 200 : 404).sendFile(indexFile);
-    });
-} else {
-    app.get('/', (_req, res) => res.send('API-ul STIGMAT rulează. Frontend-ul nu e construit (lipsește frontend-client/dist). Rulează npm run build.'));
-}
+const frontendDir = path.resolve(__dirname, '../frontend-client');
+ensureFrontendBuilt(frontendDir, distDir);
+
+const staticFiles = express.static(distDir, {
+    index: false,
+    setHeaders(res, filePath) {
+        if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+            res.set('Cache-Control', 'public, max-age=31536000, immutable');
+        }
+    }
+});
+const indexFile = path.join(distDir, 'index.html');
+
+// Cât timp site-ul se construiește pe server, vizitatorii văd o pagină de așteptare care se reîncarcă singură.
+app.use((req, res, next) => {
+    if (fs.existsSync(indexFile)) return next();
+    const { state } = frontendBuildState();
+    res.status(503).set('Retry-After', '30').set('Cache-Control', 'no-store').type('html').send(`<!DOCTYPE html>
+<html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${state === 'building' ? '<meta http-equiv="refresh" content="15">' : ''}<title>STIGMAT</title></head>
+<body style="font-family:sans-serif;background:#f9edef;color:#5b1823;display:flex;min-height:90vh;align-items:center;justify-content:center;text-align:center">
+<div><h1 style="font-weight:400;letter-spacing:4px">STIGMAT</h1>
+<p>${state === 'failed' ? 'Site-ul nu a putut fi pregătit. Verifică log-urile aplicației în hPanel.' : 'Site-ul se pregătește. Pagina se reîncarcă singură în câteva secunde.'}</p></div></body></html>`);
+});
+
+app.use(staticFiles);
+app.get(/.*/, (req, res) => {
+    const known = APP_ROUTES.some((r) => r.test(req.path));
+    if (req.path.startsWith('/admin')) res.set('X-Robots-Tag', 'noindex, nofollow');
+    res.set('Cache-Control', 'no-cache');
+    res.status(known ? 200 : 404).sendFile(indexFile);
+});
 
 // Eroare neașteptată: o logăm, dar nu trimitem detalii interne la client.
 app.use((err, _req, res, _next) => {

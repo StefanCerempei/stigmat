@@ -42,12 +42,16 @@ Separat: `npm run dev:api` și `npm run dev:web`.
 ## Publicare pe Hostinger
 
 1. **Baza de date:** hPanel → *Baze de date* → *Baze de date MySQL*: creează o bază, un utilizator și o parolă.
-2. **Aplicația Node.js:** hPanel → *Websites* → *Add website* → *Node.js Apps*, conectează repo-ul de GitHub
-   (branch `main`) pentru domeniul `stigmat.shop`. La *Build and output settings*:
-   - Framework: **Other** (sau Express)
+2. **Aplicația Node.js:** hPanel → *Websites* → *Add website* → *Node.js Apps*, din GitHub (branch `main`)
+   sau prin încărcarea unei arhive. La *Build and output settings*:
+   - Framework: **Express** (sau Other)
    - Node.js: **20.x** sau mai nou
-   - Build command: `npm run build`
    - Entry file: `backend-api/index.cjs`
+   - Build command: `npm run build` dacă poți alege una; altfel lasă cum e.
+
+   Site-ul React se construiește singur: `npm install` rulează automat build-ul (`scripts/postinstall.js`),
+   iar dacă `frontend-client/dist` tot lipsește când pornește serverul, serverul face build-ul la pornire
+   (~1 minut, timp în care vizitatorii văd „Site-ul se pregătește”).
 3. **Environment variables** (în aceeași pagină): `DB_HOST` (de obicei `localhost`), `DB_NAME`, `DB_USER`,
    `DB_PASSWORD`, `JWT_SECRET` (minim 32 de caractere), `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
    Opțional: `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `ORDER_NOTIFY_EMAIL`, `APP_URL`, ca să primești email la fiecare comandă.
