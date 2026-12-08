@@ -248,7 +248,7 @@
       <h2>COMANDĂ VOLUMUL <i>STIGMAT</i></h2>
       <p>Completează datele necesare</p>
 
-      <form id="orderForm" action="https://formspree.io/f/xdkdkawq" method="POST" novalidate>
+      <form id="orderForm" action="comanda.php" method="POST" novalidate>
         <div class="form-group">
           <div class="form-single">
             <label for="prenume">Prenume*</label>
@@ -310,6 +310,13 @@
           <div class="error-message">Te rugăm să selectezi dacă dorești autograf</div>
         </div>
 
+        <!-- Câmp anti-spam: rămâne gol pentru oameni -->
+        <div style="position:absolute;left:-9999px;" aria-hidden="true">
+          <label for="website">Nu completa acest câmp</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          <div class="error-message"></div>
+        </div>
+
         <div class="price-summary">
           <div class="price-row">
             <span>Preț carte (160 mdl/buc):</span>
@@ -327,7 +334,7 @@
         </div>
 
         <div class="form-footer">
-          <button type="button" class="btn-back" onclick="window.location.href='main.html'"><a href="index.html" style="text-decoration: none; color: black">Înapoi</a></button>
+          <button type="button" class="btn-back" onclick="window.location.href='index.html'"><a href="index.html" style="text-decoration: none; color: black">Înapoi</a></button>
           <button type="submit" class="btn-next" id="submitBtn">Plasează comanda</button>
         </div>
       </form>
