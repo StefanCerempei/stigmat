@@ -2,16 +2,20 @@
 /**
  * Setări implicite pentru CRM.
  *
- * Nu modifica acest fișier pe server: creează alături un fișier
- * `config.local.php` care returnează doar cheile pe care vrei să le schimbi, de ex.:
- *
- *   <?php return ['notify_email' => 'adresa@exemplu.com'];
- *
- * `config.local.php` nu este urcat în git.
+ * Nu pune parole în acest fișier. Creează pe server fișierul `stigmat-config.php`
+ * în folderul de deasupra lui public_html (în afara site-ului), care returnează doar
+ * cheile pe care vrei să le schimbi. Model: stigmat-config.example.php din repo.
+ * Alternativ, același conținut poate sta în `crm/includes/config.local.php`.
+ * Niciunul din aceste fișiere nu e urcat în git.
  */
 return [
-    // Unde se salvează baza de date SQLite (folderul trebuie să poată fi scris de PHP).
-    'data_dir' => dirname(__DIR__) . '/data',
+    // Baza de date MySQL (Hostinger → hPanel → Baze de date MySQL).
+    // NU completa parola aici: pune-o în stigmat-config.php (vezi README).
+    'db_host' => 'localhost',
+    'db_port' => 3306,
+    'db_name' => '',
+    'db_user' => '',
+    'db_pass' => '',
 
     'timezone' => 'Europe/Chisinau',
 

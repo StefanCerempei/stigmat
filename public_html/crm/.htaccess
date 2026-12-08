@@ -2,7 +2,7 @@ Options -Indexes
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow"
 </IfModule>
-<FilesMatch "\.(sqlite|sqlite-journal|sqlite-wal|db)$">
+<FilesMatch "\.(sql|bak)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

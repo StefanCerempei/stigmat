@@ -3,6 +3,18 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/bootstrap.php';
 
+set_exception_handler(static function (Throwable $ex): void {
+    error_log('Stigmat CRM: ' . $ex->getMessage());
+    http_response_code(500);
+    header('Content-Type: text/html; charset=UTF-8');
+    $hint = $ex instanceof PDOException
+        ? 'Nu mă pot conecta la baza de date. Verifică datele din stigmat-config.php.'
+        : $ex->getMessage();
+    echo '<!DOCTYPE html><meta charset="UTF-8"><title>Eroare CRM</title>'
+        . '<body style="font-family:sans-serif;background:#f9edef;color:#5b1823;padding:3rem">'
+        . '<h1>CRM-ul nu poate porni</h1><p>' . e($hint) . '</p></body>';
+});
+
 function start_admin_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {

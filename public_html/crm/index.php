@@ -21,8 +21,8 @@ if ($status !== '') {
     $params[] = $status;
 }
 if ($q !== '') {
-    $where[] = "(number LIKE ? ESCAPE '\\' OR first_name || ' ' || last_name LIKE ? ESCAPE '\\'
-        OR last_name || ' ' || first_name LIKE ? ESCAPE '\\' OR phone LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\')";
+    $where[] = "(number LIKE ? OR CONCAT(first_name, ' ', last_name) LIKE ?
+        OR CONCAT(last_name, ' ', first_name) LIKE ? OR phone LIKE ? OR email LIKE ?)";
     $like = '%' . addcslashes($q, '%_\\') . '%';
     array_push($params, $like, $like, $like, $like, $like);
 }
@@ -39,11 +39,11 @@ $st->execute($params);
 $orders = $st->fetchAll();
 
 $counts = array_fill_keys(array_keys(ORDER_STATUSES), 0);
-foreach ($pdo->query('SELECT status, COUNT(*) c FROM orders GROUP BY status') as $row) {
+foreach ($pdo->query('SELECT status, COUNT(*) AS c FROM orders GROUP BY status') as $row) {
     $counts[$row['status']] = (int) $row['c'];
 }
 $all = array_sum($counts);
-$stats = $pdo->query("SELECT COALESCE(SUM(quantity),0) books, COALESCE(SUM(total),0) amount
+$stats = $pdo->query("SELECT COALESCE(SUM(quantity),0) AS books, COALESCE(SUM(total),0) AS amount
     FROM orders WHERE status <> 'anulata'")->fetch();
 $toShip = $counts['confirmata'] + $counts['achitata'];
 
