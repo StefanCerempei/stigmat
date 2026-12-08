@@ -20,6 +20,9 @@ import adminRoutes from './src/routes/admin.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '../frontend-client/dist');
 
+// Versiunea codului care rulează (o vezi în /api/health), ca să știi sigur că deploy-ul nou a pornit.
+const APP_VERSION = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf8')).version;
+
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // Hostinger rulează aplicația în spatele unui proxy
@@ -60,12 +63,12 @@ let dbError = null;
 
 app.get('/api/health', async (_req, res) => {
     if (!configOk) {
-        return res.status(503).json({ ok: false, problems: configProblems });
+        return res.status(503).json({ ok: false, problems: configProblems, version: APP_VERSION });
     }
     try {
         await pool.query('SELECT 1');
         dbError = null;
-        res.json({ ok: true, db: 'connected', email: mailEnabled });
+        res.json({ ok: true, db: 'connected', email: mailEnabled, version: APP_VERSION, frontend: frontendBuildState().state });
     } catch (err) {
         dbError = err.code || 'UNKNOWN';
         console.error(`[stigmat] Health: baza de date nu răspunde (${dbError}) la ${config.db.host}:${config.db.port}`);

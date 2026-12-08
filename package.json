@@ -1,7 +1,7 @@
 {
   "name": "stigmat",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "STIGMAT — site-ul cărții și CRM-ul de comenzi (API Express + frontend React)",
   "type": "module",
   "engines": {
