@@ -1,0 +1,82 @@
+:root {
+    --pale-pink: #f9edef;
+    --dark-pink: #DB7093;
+    --accent-pink: #C2185B;
+    --text-color: #000000;
+    --book-cover-shadow: 10px 10px 12px rgba(0, 0, 0, 0.4);
+}
+
+body {
+    background-color: var(--pale-pink);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+ .form-container {
+      max-width: 600px;
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #5b1823;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    input[type="submit"] {
+      background-color: rgb(91, 24, 35);
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 2rem;
+      transition: background 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: rgb(120, 30, 45);
+    }
+
+    .signature-box {
+      border: 1px dashed #999;
+      height: 150px;
+      margin-top: 0.5rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+    }
+
+    @media (max-width: 600px) {
+      .form-container {
+        padding: 1.5rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+    }

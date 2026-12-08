@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comandă cartea</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Outfit', sans-serif;
+      background: #e7e2eb;
+      height: 100%;
+    }
+
+    .container {
+      max-width: 1100px;
+      min-height: 90vh;
+      margin: 5vh auto;
+      display: flex;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 40%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .sidebar img {
+      width: 80%;
+      max-width: 300px;
+      object-fit: cover;
+      box-shadow: 15px 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-section {
+      width: 60%;
+      background: #fff4f7;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-section h2 {
+      color: #4c2c40;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .form-section p {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+
+    .form-single {
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: block;
+      color: #333;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    input:invalid, textarea:invalid, select:invalid {
+      border-color: #ff6b6b;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      width: 100%;
+    }
+
+    button {
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      min-width: 150px;
+    }
+
+    .btn-back {
+      background: #e5dce2;
+      color: #333;
+    }
+
+    .btn-next {
+      background: #2e294e;
+      color: white;
+    }
+
+    .btn-next:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .price-summary {
+      background: #f8e8ee;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1.5rem;
+      width: 100%;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .price-total {
+      font-weight: bold;
+      font-size: 1.1rem;
+      border-top: 1px solid #ddd;
+      padding-top: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .free-shipping {
+      color: green;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    .error-message {
+      color: #ff6b6b;
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+        margin: 1rem auto;
+        height: auto;
+        min-height: auto;
+      }
+
+      .sidebar, .form-section {
+        width: 100%;
+        padding: 1.5rem;
+      }
+
+      .sidebar {
+        padding-top: 2rem;
+      }
+
+      .sidebar img {
+        width: 60%;
+        margin: 0 auto;
+      }
+
+      form {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .form-group {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .form-footer {
+        flex-wrap: wrap;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        margin: 0;
+        border-radius: 0;
+      }
+
+      .sidebar, .form-section {
+        padding: 1rem;
+      }
+
+      .sidebar img {
+        width: 80%;
+      }
+
+      .price-summary {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="sidebar">
+      <img src="coperta3.png" alt="Carte">
+    </div>
+
+    <div class="form-section">
+      <h2>COMANDĂ VOLUMUL <i>STIGMAT</i></h2>
+      <p>Completează datele necesare</p>
+
+      <form id="orderForm" action="https://formspree.io/f/xdkdkawq" method="POST" novalidate>
+        <div class="form-group">
+          <div class="form-single">
+            <label for="prenume">Prenume*</label>
+            <input type="text" id="prenume" name="Prenume" required pattern="[A-Za-zĂÂÎȘȚăâîșț ]+">
+            <div class="error-message">Te rugăm să introduci un prenume valid (doar litere)</div>
+          </div>
+          <div class="form-single">
+            <label for="nume">Nume*</label>
+            <input type="text" id="nume" name="Nume" required pattern="[A-Za-zĂÂÎȘȚăâîșț ]+">
+            <div class="error-message">Te rugăm să introduci un nume valid (doar litere)</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-single">
+            <label for="email">Email*</label>
+            <input type="email" id="email" name="Email" required>
+            <div class="error-message">Te rugăm să introduci o adresă de email validă</div>
+          </div>
+          <div class="form-single">
+            <label for="telefon">Telefon*</label>
+            <input type="tel" id="telefon" name="Telefon" required pattern="[0-9]{9,15}">
+            <div class="error-message">Te rugăm să introduci un număr de telefon valid (9-15 cifre)</div>
+          </div>
+        </div>
+
+        <div class="form-single">
+          <label for="adresa">Adresă de livrare*</label>
+          <textarea id="adresa" name="Adresa" rows="3" required minlength="10"></textarea>
+          <div class="error-message">Te rugăm să introduci o adresă completă (minimum 10 caractere)</div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-single">
+            <label for="cantitate">Cantitate*</label>
+            <input type="number" id="cantitate" name="Cantitate" value="1" min="1" required>
+            <div class="error-message">Te rugăm să selectezi o cantitate validă</div>
+          </div>
+
+          <div class="form-single">
+            <label for="plata">Metodă de plată*</label>
+            <select id="plata" name="Metodă de plată" required>
+              <option value="">Selectează...</option>
+              <option value="Transfer bancar">Transfer bancar</option>
+              <option value="Plată online">Plată online(curând)</option>
+              <option value="Plata la livrare">Plată la livrare</option>
+            </select>
+            <div class="error-message">Te rugăm să selectezi o metodă de plată</div>
+          </div>
+        </div>
+
+        <div class="form-single">
+          <label for="semnatura">Autograf*</label>
+          <select id="semnatura" name="Autograf" required>
+            <option value="">Selectează...</option>
+            <option value="Da">Da</option>
+            <option value="Nu">Nu</option>
+          </select>
+          <div class="error-message">Te rugăm să selectezi dacă dorești autograf</div>
+        </div>
+
+        <div class="price-summary">
+          <div class="price-row">
+            <span>Preț carte (160 mdl/buc):</span>
+            <span id="pret-carti">160 mdl</span>
+          </div>
+          <div class="price-row">
+            <span>Livrare:</span>
+            <span id="pret-livrare">0 mdl</span>
+          </div>
+          <div class="price-row price-total">
+            <span>Total de plată:</span>
+            <span id="pret-total">160 mdl</span>
+          </div>
+          
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn-back" onclick="window.location.href='main.html'"><a href="index.html" style="text-decoration: none; color: black">Înapoi</a></button>
+          <button type="submit" class="btn-next" id="submitBtn">Plasează comanda</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const cantitateInput = document.getElementById('cantitate');
+      const pretCartiElement = document.getElementById('pret-carti');
+      const pretLivrareElement = document.getElementById('pret-livrare');
+      const pretTotalElement = document.getElementById('pret-total');
+      const form = document.getElementById('orderForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const inputs = form.querySelectorAll('input, select, textarea');
+
+      // Update prices based on quantity
+      function updatePrices() {
+        const cantitate = parseInt(cantitateInput.value) || 1;
+        const pretPerCarte = 160;
+        const pretLivrare = cantitate >= 3 ? 0 : 0;
+        
+        const pretCarti = cantitate * pretPerCarte;
+        const pretTotal = pretCarti + pretLivrare;
+        
+        pretCartiElement.textContent = pretCarti + ' mdl';
+        pretLivrareElement.textContent = pretLivrare === 0 ? 'GRATUITĂ' : pretLivrare + ' mdl';
+        pretTotalElement.textContent = pretTotal + ' mdl';
+      }
+
+      // Validate form fields
+      function validateField(field) {
+        const errorMessage = field.nextElementSibling;
+        
+        if (field.validity.valid) {
+          field.classList.remove('invalid');
+          errorMessage.style.display = 'none';
+          return true;
+        } else {
+          field.classList.add('invalid');
+          errorMessage.style.display = 'block';
+          
+          if (field.validity.valueMissing) {
+            errorMessage.textContent = 'Acest câmp este obligatoriu';
+          } else if (field.validity.patternMismatch) {
+            if (field.id === 'telefon') {
+              errorMessage.textContent = 'Te rugăm să introduci un număr de telefon valid (9-15 cifre)';
+            } else {
+              errorMessage.textContent = 'Te rugăm să introduci doar litere';
+            }
+          } else if (field.validity.typeMismatch) {
+            errorMessage.textContent = 'Te rugăm să introduci o adresă de email validă';
+          } else if (field.validity.tooShort) {
+            errorMessage.textContent = `Te rugăm să introduci minimum ${field.minLength} caractere`;
+          }
+          
+          return false;
+        }
+      }
+
+      // Validate entire form
+      function validateForm() {
+        let isValid = true;
+        
+        inputs.forEach(input => {
+          if (input.required && !validateField(input)) {
+            isValid = false;
+          }
+        });
+        
+        return isValid;
+      }
+
+      // Event listeners
+      cantitateInput.addEventListener('input', updatePrices);
+      
+      inputs.forEach(input => {
+        input.addEventListener('blur', () => validateField(input));
+        input.addEventListener('input', () => {
+          if (input.classList.contains('invalid')) {
+            validateField(input);
+          }
+        });
+      });
+      
+      form.addEventListener('submit', function(e) {
+        if (!validateForm()) {
+          e.preventDefault();
+          // Scroll to the first error
+          const firstError = form.querySelector('.invalid');
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+
+      // Initial setup
+      updatePrices();
+    });
+  </script>
+
+</body>
+</html>
