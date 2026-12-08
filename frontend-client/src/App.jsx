@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { AuthProvider, useAuth } from './context/AuthContext';
 import HomePage from './pages/HomePage';
 import OrderPage from './pages/OrderPage';
+import FlipbookPage from './pages/FlipbookPage';
 import ThankYouPage from './pages/ThankYouPage';
 import AdminLogin from './pages/AdminLogin';
 import AdminLayout from './pages/AdminLayout';
@@ -30,6 +31,7 @@ export default function App() {
             <AuthProvider>
                 <Routes>
                     <Route path="/" element={<HomePage />} />
+                    <Route path="/rasfoieste" element={<FlipbookPage />} />
                     <Route path="/comanda" element={<OrderPage />} />
                     <Route path="/multumim" element={<ThankYouPage />} />
 

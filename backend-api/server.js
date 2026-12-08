@@ -35,7 +35,7 @@ app.use(
         contentSecurityPolicy: {
             useDefaults: true,
             directives: {
-                // Heyzine: cartea răsfoibilă de pe pagina principală
+                // Heyzine: cartea răsfoibilă de pe pagina /rasfoieste
                 'script-src': ["'self'", 'https://heyzine.com', 'https://*.heyzine.com'],
                 'frame-src': ['https://heyzine.com', 'https://*.heyzine.com'],
                 'connect-src': ["'self'", 'https://heyzine.com', 'https://*.heyzine.com'],
@@ -110,7 +110,7 @@ app.get('/comanda.html', (_req, res) => res.redirect(301, '/comanda'));
 app.get('/index.html', (_req, res) => res.redirect(301, '/'));
 
 // Site-ul React
-const APP_ROUTES = [/^\/$/, /^\/comanda\/?$/, /^\/multumim\/?$/, /^\/admin(\/.*)?$/];
+const APP_ROUTES = [/^\/$/, /^\/rasfoieste\/?$/, /^\/comanda\/?$/, /^\/multumim\/?$/, /^\/admin(\/.*)?$/];
 
 const frontendDir = path.resolve(__dirname, '../frontend-client');
 ensureFrontendBuilt(frontendDir, distDir);
