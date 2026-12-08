@@ -1,47 +1,75 @@
-# stigmat.shop
+# STIGMAT
 
-Site-ul pentru volumul de poezii **Stigmat** (Adelina Lungu) + un mic CRM pentru comenzi.
+Site-ul volumului de poezii **Stigmat** (Adelina Lungu) și CRM-ul în care ajung comenzile.
+Aceeași tehnologie ca `delivery_app`:
 
-Folderul `public_html/` este exact ce se urcă în `public_html` pe Hostinger.
+- **frontend-client/** – React 18 + Vite + React Router. Paginile site-ului (`/`, `/comanda`, `/multumim`)
+  au exact designul vechi (CSS-ul original, neschimbat), iar CRM-ul e la `/admin`.
+- **backend-api/** – Node.js + Express 5, MySQL (`mysql2`), sesiune cu JWT în cookie httpOnly, `bcryptjs`,
+  validare cu `zod`, `helmet`, `express-rate-limit`, email opțional prin `nodemailer`.
 
-## Ce e nou față de site-ul vechi
+Express servește și API-ul (`/api/...`), și site-ul React compilat (`frontend-client/dist`), de pe același domeniu.
 
-- Designul paginilor `index.html` și `comanda.html` a rămas neschimbat.
-- Formularul de comandă nu mai trimite la Formspree, ci la `comanda.php`, care salvează comanda în baza de date MySQL și duce clientul la `multumim.php` (pagină de confirmare cu numărul comenzii, în același stil).
-- `/crm/` – zona de administrare, protejată cu utilizator și parolă:
-  - lista comenzilor, cu filtru pe status și căutare (nume, telefon, email, nr. comandă);
+## Ce face
+
+- Formularul de comandă trimite la `POST /api/orders`. Serverul validează datele, calculează totalul
+  (prețul nu se ia din browser), salvează comanda în MySQL și o numerotează (`STG-2026-0001`).
+  Clientul ajunge pe pagina de mulțumire cu numărul comenzii.
+- Anti-spam: câmp ascuns pentru roboți și maxim 5 comenzi / 10 minute de pe același IP.
+- **CRM (`/admin`)**, doar cu login:
+  - lista comenzilor, cu filtre pe status, căutare (nume, telefon, email, nr.) și statistici;
   - pagina comenzii: datele clientului, totalul, schimbarea statusului, notițe interne și istoric;
   - statusuri: Nouă → Confirmată → Achitată → Expediată → Livrată (sau Anulată);
-  - export CSV (se deschide în Excel cu diacritice);
-  - schimbarea parolei.
+  - export CSV pentru Excel și schimbarea parolei.
+- Adresele vechi merg în continuare: `/comanda.html` → `/comanda`, `www.stigmat.shop` → `stigmat.shop`.
 
-## Instalare pe Hostinger (MySQL)
+## Pornire locală
 
-1. **Creează baza de date.** În hPanel → *Baze de date* → *Baze de date MySQL*, creează o bază nouă
-   (ex. `u123456789_stigmat`), cu un utilizator și o parolă. Notează cele trei valori.
-2. **Pune datele de conectare în afara site-ului.** Copiază `stigmat-config.example.php` din repo
-   ca `stigmat-config.php` în folderul de **deasupra** lui `public_html`
-   (în File Manager: `domains/stigmat.shop/stigmat-config.php`) și completează numele bazei,
-   utilizatorul și parola. Fișierul nu e în git și nu poate fi deschis din browser.
-   Dacă nu poți scrie acolo, același fișier poate sta în `public_html/crm/includes/config.local.php`
-   (folder blocat prin `.htaccess`).
-3. **Urcă site-ul.** Copiază tot conținutul din `public_html/` în `public_html` pe Hostinger.
-4. **Creează contul de administrator imediat.** Deschide `https://stigmat.shop/crm/`.
-   Tabelele se creează singure la prima accesare (sau le poți importa din `db/schema.sql` în phpMyAdmin),
-   apoi îți apare pagina de creare a contului. Pagina apare doar până există un cont, apoi se închide.
-5. (Opțional) Ca să primești email la fiecare comandă nouă, adaugă în `stigmat-config.php`
-   `'notify_email' => 'adresa-ta@exemplu.com'`.
-
-Cerințe: PHP 7.4+ cu `pdo_mysql` (activ implicit pe Hostinger) și o bază MySQL/MariaDB.
-Backup: hPanel → *Baze de date* → phpMyAdmin → *Export*, sau butonul *Export CSV* din CRM.
-
-## Rulare locală
+Ai nevoie de Node.js 20+ și un MySQL/MariaDB local.
 
 ```bash
-cd public_html
-php -S localhost:8000
+npm install                                     # instalează și frontend-client
+cp backend-api/.env.example backend-api/.env    # completează DB_*, ADMIN_EMAIL, ADMIN_PASSWORD
+npm run dev
 ```
 
-Ai nevoie de un MySQL/MariaDB local și de `public_html/crm/includes/config.local.php` cu datele lui
-(același format ca `stigmat-config.example.php`). Apoi deschide http://localhost:8000/comanda.html
-și http://localhost:8000/crm/.
+`npm run dev` pornește împreună API-ul (http://localhost:3000) și site-ul (http://localhost:5173).
+Deschide http://localhost:5173 pentru site și http://localhost:5173/admin pentru CRM.
+La prima pornire, tabelele se creează singure, iar contul de administrator se face din `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+
+Separat: `npm run dev:api` și `npm run dev:web`.
+
+## Publicare pe Hostinger
+
+1. **Baza de date:** hPanel → *Baze de date* → *Baze de date MySQL*: creează o bază, un utilizator și o parolă.
+2. **Aplicația Node.js:** hPanel → *Websites* → *Add website* → *Node.js Apps*, conectează repo-ul de GitHub
+   (branch `main`) pentru domeniul `stigmat.shop`. La *Build and output settings*:
+   - Framework: **Other** (sau Express)
+   - Node.js: **20.x** sau mai nou
+   - Build command: `npm run build`
+   - Entry file: `backend-api/index.cjs`
+3. **Environment variables** (în aceeași pagină): `DB_HOST` (de obicei `localhost`), `DB_NAME`, `DB_USER`,
+   `DB_PASSWORD`, `JWT_SECRET` (minim 32 de caractere), `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+   Opțional: `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `ORDER_NOTIFY_EMAIL`, `APP_URL`, ca să primești email la fiecare comandă.
+   Lista completă e în `backend-api/.env.example`. Nu seta `NODE_ENV=development` pe server.
+4. **Deploy.** Verifică apoi `https://stigmat.shop/api/health`: trebuie să arate `"ok": true, "db": "connected"`.
+   Dacă lipsește o variabilă, aici apare numele ei.
+5. Intră la `https://stigmat.shop/admin` cu emailul și parola din pasul 3, apoi schimbă parola din *Parola*.
+
+Comenzile vechi din Formspree nu se mută automat; CRM-ul începe cu comenzile noi.
+
+## Structură
+
+```
+backend-api/
+  index.cjs           # fișierul de pornire pentru Hostinger
+  server.js           # Express: API + site-ul compilat
+  src/
+    config.js db.js schema.sql auth.js mailer.js validation.js time.js
+    routes/  auth.js  orders.js (formularul public)  admin.js (CRM)
+frontend-client/
+  public/             # imaginile site-ului, robots.txt, sitemap.xml
+  src/
+    pages/            # HomePage, OrderPage, ThankYouPage, Admin*
+    styles/           # CSS-ul original al site-ului + stilul CRM-ului
+```

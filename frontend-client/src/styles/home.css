@@ -1,0 +1,811 @@
+/* Stilurile originale ale paginii principale (css/style1.css, css/mobile1.css și <style>-ul din index.html),
+   neschimbate, doar limitate la pagina principală prin body.page-home ca să nu se amestece cu celelalte pagini. */
+/* ---- css/style1.css ---- */
+body.page-home {
+    --pale-pink: #f9edef;
+    --dark-pink: #DB7093;
+    --accent-pink: #C2185B;
+    --text-color: #000000;
+    --book-cover-shadow: 10px 10px 12px rgba(0, 0, 0, 0.4);
+}
+
+body.page-home {
+    background-color: var(--pale-pink);
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Hero Section */
+body.page-home .hero {
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 5%;
+    box-sizing: border-box;
+}
+
+body.page-home .hero-title-container {
+    width: 100%;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.page-home .hero-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28vw;
+    margin: 0;
+    color: #b9908f;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    opacity: 0.15;
+}
+
+body.page-home .hero-overlay {
+    font-family: 'Instrument Serif';
+    position: absolute;
+    top: 55%;
+    left: 30%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5vw;
+    color: #5b1823;
+    font-weight: 100;
+    width: 40%;
+    opacity: 0.9;
+    z-index: 4;
+    text-align: justify;
+    text-indent: 2em;
+}
+
+body.page-home .hero-overlay1 {
+    font-family: 'Arimo', sans-serif;
+    position: absolute;
+    top: 55%;
+    left: 78%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5vw;
+    color: var(--text-color);
+    font-weight: 100;
+    width: 40%;
+    opacity: 0.9;
+    z-index: 4;
+    text-align: left;
+}
+
+body.page-home .coperta {
+    width: 400px;
+    height: auto;
+    box-shadow: var(--book-cover-shadow);
+}
+
+body.page-home .hero-image {
+    position: absolute;
+    right: 5%;
+    width: 45%;
+    height: 80%;
+    background-image: url('book-image.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 1;
+    opacity: 0.9;
+}
+
+/* Sections */
+body.page-home .section1 {
+    padding: 6rem 5%;
+    margin-top: 104px;
+}
+
+body.page-home .section {
+    padding: 6rem 5%;
+    margin-top: 8px;
+}
+
+/* Carousel Styles */
+body.page-home .about-title {
+    font-size: 7.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    position: absolute;
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    white-space: nowrap;
+    font-family: "Arial Black", "Arial Bold", Arial, sans-serif;
+    background: linear-gradient(
+        to bottom,
+        rgb(91 24 35 / 35%) 30%,
+        rgb(91 24 35 / 0%) 76%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body.page-home .carousel-container {
+    width: 100%;
+    max-width: 1200px;
+    height: 450px;
+    position: relative;
+    perspective: 1000px;
+    margin-top: 80px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+body.page-home .carousel-track {
+    width: 100%;
+    margin-top: 200px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body.page-home .card {
+    position: absolute;
+    width: 280px;
+    height: 380px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+}
+
+body.page-home .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body.page-home .card.center {
+    z-index: 10;
+    transform: scale(1.1) translateZ(0);
+}
+
+body.page-home .card.center img {
+    filter: none;
+}
+
+body.page-home .card.left-2 {
+    z-index: 1;
+    transform: translateX(-400px) scale(0.8) translateZ(-300px);
+    opacity: 0.7;
+}
+
+body.page-home .card.left-1 {
+    z-index: 5;
+    transform: translateX(-200px) scale(0.9) translateZ(-100px);
+    opacity: 0.9;
+}
+
+body.page-home .card.right-1 {
+    z-index: 5;
+    transform: translateX(200px) scale(0.9) translateZ(-100px);
+    opacity: 0.9;
+}
+
+body.page-home .card.right-2 {
+    z-index: 1;
+    transform: translateX(400px) scale(0.8) translateZ(-300px);
+    opacity: 0.7;
+}
+
+body.page-home .card.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.page-home .dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 60px;
+}
+
+body.page-home .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(91, 24, 35, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body.page-home .dot.active {
+    background: rgb(91, 24, 35);
+    transform: scale(1.2);
+}
+
+body.page-home .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(91, 24, 35, 0.6);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    transition: all 0.3s ease;
+    font-size: 1.5rem;
+    border: none;
+    outline: none;
+    padding-bottom: 4px;
+}
+
+body.page-home .nav-arrow:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+
+body.page-home .nav-arrow.left {
+    left: 20px;
+    padding-right: 3px;
+}
+
+body.page-home .nav-arrow.right {
+    right: 20px;
+    padding-left: 3px;
+}
+
+/* Author Section */
+body.page-home .author-section {
+    display: flex;
+    align-items: center;
+    max-width: 800px;
+    margin-left: 100px;
+    position: relative;
+}
+
+body.page-home .author-image {
+    flex: 0 0 300px;
+    overflow: hidden;
+}
+
+body.page-home .author-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body.page-home .author-text {
+    flex: 1;
+    font-size: 1.5vw;
+    color: #5b1823;
+    font-family: 'Outfit', sans-serif;
+    width: 80%;
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    text-align: left;
+    text-justify: inter-word;
+}
+
+/* Poem Section */
+body.page-home .poem-section {
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+body.page-home .poem {
+    flex: 1;
+    font-size: 1.2rem;
+    line-height: 0.8;
+    position: relative;
+    padding-left: 2rem;
+    color: #5b1823;
+    font-size: 1.5vw;
+}
+
+body.page-home .poem:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--pale-pink), var(--dark-pink), var(--pale-pink));
+}
+
+body.page-home .poem-line {
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+}
+
+body.page-home .poem-signature {
+    font-family: 'Outfit', sans-serif;
+}
+
+body.page-home .poem-image {
+    flex: 0 0 400px;
+    height: 500px;
+}
+
+body.page-home .poem-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Footer */
+body.page-home .site-footer {
+    background-color: #5b1823;
+    color: #f8f1e5;
+    font-family: 'Outfit', sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+body.page-home .copyright {
+    margin-top: 20px;
+}
+
+body.page-home .poem-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Stiluri pentru ecrane mai mici (telefon) */
+@media (max-width: 768px) {
+    body.page-home .poem-section {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem 1rem;
+    }
+
+    body.page-home .poem {
+        font-size: 4.5vw;
+        padding-left: 1rem;
+    }
+
+    body.page-home .poem-image {
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+    }
+
+    body.page-home .poem-image img {
+        width: 50%;
+        height: auto;
+        object-fit: cover;
+    }
+}
+body.page-home .order-button {
+    position: absolute;
+    top: -35px;
+    left: 30%;
+    transform: translateX(-50%);
+    background-color: rgb(91, 24, 35);
+    color: #fff;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    z-index: 5;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+body.page-home .order-button:hover {
+    background-color: #3d0e15;
+    transform: translateX(-50%) scale(1.05);
+}
+
+/* ---- css/mobile1.css ---- */
+/* Responsive Styles */
+@media (max-width: 768px) {
+    body.page-home .hero {
+        flex-direction: column;
+        padding: 20px;
+        min-height: auto;
+    }
+
+    body.page-home .hero-title-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    body.page-home .hero-title {
+        font-size: 30vw;
+        opacity: 0.1;
+    }
+
+    body.page-home .hero-overlay {
+        position: static;
+        width: 80%;
+        transform: none;
+        font-size: 4vw;
+        margin-top: 1rem;
+        text-align: justify;
+        text-indent: 1.5em;
+    }
+
+    body.page-home .hero-overlay1 {
+        position: static;
+        width: 100%;
+        text-align: center;
+        margin-top: 2rem;
+        transform: none;
+    }
+
+    body.page-home .coperta {
+        width: 80%;
+        height: auto;
+        box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    body.page-home .hero-image {
+        display: none;
+    }
+
+    body.page-home .about-title {
+        font-size: 4.5rem;
+    }
+
+    body.page-home .card {
+        width: 200px;
+        height: 280px;
+    }
+
+    body.page-home .card.left-2 {
+        transform: translateX(-250px) scale(0.8) translateZ(-300px);
+    }
+
+    body.page-home .card.left-1 {
+        transform: translateX(-120px) scale(0.9) translateZ(-100px);
+    }
+
+    body.page-home .card.right-1 {
+        transform: translateX(120px) scale(0.9) translateZ(-100px);
+    }
+
+    body.page-home .card.right-2 {
+        transform: translateX(250px) scale(0.8) translateZ(-300px);
+    }
+
+
+    body.page-home .author-section {
+        flex-direction: column;
+        gap: 2rem;
+        margin-left: 0;
+    }
+    body.page-home .poem-section {
+        flex-direction: column-reverse;
+        gap: 2rem;
+        margin-left: 0;
+    }
+    body.page-home .author-image {
+        height: 400px;
+    }
+
+    body.page-home .author-text {
+        font-size: 4vw;
+        width: 75%;
+        max-width: none;
+        text-align: justify;
+    }
+
+    body.page-home .poem-image {
+        flex: 0 0 100%;
+        height: 300px;
+        order: -1;
+    }
+
+    body.page-home .poem {
+        font-size: 4vw;
+    }
+}
+
+@media (max-width: 480px) {
+    body.page-home .about-title {
+        font-size: 3.5rem;
+        top: 20px;
+    }
+
+    body.page-home .carousel-container {
+        height: 340px;
+        margin-top: 40px;
+    }
+
+    body.page-home .carousel-track {
+        margin-top: 100px;
+    }
+
+    body.page-home .card {
+        width: 160px;
+        height: 220px;
+    }
+
+    body.page-home .card.left-2 {
+        transform: translateX(-180px) scale(0.8) translateZ(-200px);
+    }
+
+    body.page-home .card.left-1 {
+        transform: translateX(-90px) scale(0.9) translateZ(-50px);
+    }
+
+    body.page-home .card.right-1 {
+        transform: translateX(90px) scale(0.9) translateZ(-50px);
+    }
+
+    body.page-home .card.right-2 {
+        transform: translateX(180px) scale(0.8) translateZ(-200px);
+    }
+
+    body.page-home .nav-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body.page-home .hero-title-container {
+        padding-top: 40px; /* Adaugă spațiu în partea de sus */
+        position: relative;
+        min-height: 300px; /* Asigură spațiu suficient */
+    }
+
+    body.page-home .hero-title {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+    }
+
+    body.page-home .hero-overlay {
+        position: relative;
+        margin-top: 80px; /* Mută textul mai jos sub titlu */
+        z-index: 2;
+        left: 0px;
+    }
+
+    body.page-home .hero-overlay1 {
+        margin-top: 40px;
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    body.page-home .carousel-container {
+        height: 300px; /* Redus de la 340px */
+        margin-top: 30px; /* Redus de la 40px */
+    }
+
+    body.page-home .carousel-track {
+        margin-top: 80px; /* Redus de la 100px */
+    }
+
+    body.page-home .card {
+        width: 140px; /* Redus de la 160px */
+        height: 200px; /* Redus de la 220px */
+    }
+
+    body.page-home .card.left-2 {
+        transform: translateX(-150px) scale(0.8) translateZ(-200px); /* Ajustat */
+    }
+
+    body.page-home .card.left-1 {
+        transform: translateX(-75px) scale(0.9) translateZ(-50px); /* Ajustat */
+    }
+
+    body.page-home .card.right-1 {
+        transform: translateX(75px) scale(0.9) translateZ(-50px); /* Ajustat */
+    }
+
+    body.page-home .card.right-2 {
+        transform: translateX(150px) scale(0.8) translateZ(-200px); /* Ajustat */
+    }
+
+    body.page-home .dots {
+        margin-top: 40px; /* Redus de la 60px */
+    }
+}
+
+@media (max-width: 480px) {
+    body.page-home .carousel-container {
+        height: 250px; /* Redus de la 340px */
+        margin-top: 20px; /* Redus de la 40px */
+    }
+
+    body.page-home .carousel-track {
+        margin-top: 60px; /* Redus de la 100px */
+    }
+
+    body.page-home .card {
+        width: 120px; /* Redus de la 160px */
+        height: 170px; /* Redus de la 220px */
+    }
+
+    body.page-home .card.left-2 {
+        transform: translateX(-130px) scale(0.8) translateZ(-200px); /* Ajustat */
+    }
+
+    body.page-home .card.left-1 {
+        transform: translateX(-65px) scale(0.9) translateZ(-50px); /* Ajustat */
+    }
+
+    body.page-home .card.right-1 {
+        transform: translateX(65px) scale(0.9) translateZ(-50px); /* Ajustat */
+    }
+
+    body.page-home .card.right-2 {
+        transform: translateX(130px) scale(0.8) translateZ(-200px); /* Ajustat */
+    }
+
+    body.page-home .dots {
+        margin-top: 30px; /* Redus de la 60px */
+    }
+}
+@media (max-width: 768px) {
+    body.page-home .nav-arrow {
+        width: 25px; /* Micșorat */
+        height: 25px; /* Micșorat */
+        font-size: 1rem; /* Micșorat */
+    }
+
+    body.page-home .dot {
+        width: 10px; /* Micșorat */
+        height: 10px; /* Micșorat */
+    }
+}
+
+@media (max-width: 768px) {
+    body.page-home .nav-arrow {
+        display: none; /* Ascunde ambele săgeți pe mobil */
+    }
+    
+    /* Opțional: permite navigarea prin swipe */
+body.page-home .carousel-track {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    body.page-home .card {
+        scroll-snap-align: start;
+    }
+}
+
+@media (max-width: 768px) {
+    body.page-home .author-section {
+        
+        text-align: center;
+    }
+
+    body.page-home .author-text {
+        order: -1;
+    }
+    body.page-home .section {
+    padding: 1rem 5%;
+    margin-top: 8px;
+}
+body.page-home .section1 {
+    padding: 4rem 5%;
+    margin-top: 8px;
+}
+}
+@media (max-width: 768px) {
+    body.page-home .author-image {
+        flex: 0 0 400px;
+        height: 400px;
+    }
+    body.page-home .author-image img {
+    width: 200px;
+    height: auto;
+    object-fit: cover;
+}
+}
+
+@media (max-width: 768px) {
+    body.page-home .author-image {
+        flex: 0 0 267px;
+        height: 400px;
+    }
+    body.page-home .order-button {
+    position: absolute;
+        top: 560px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: rgb(91, 24, 35);
+        color: #fff;
+        padding: 12px 28px;
+        border: none;
+        border-radius: 40px;
+        font-size: 1rem;
+        font-family: 'Outfit', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-decoration: none;
+        z-index: 5;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        width: 55%;
+}
+
+body.page-home .order-button:hover {
+    background-color: #3d0e15;
+    transform: translateX(-50%) scale(1.05);
+}
+
+}
+
+/* ---- <style> din index.html ---- */
+
+      @media (max-width: 768px) {
+    body.page-home .author-image {
+        flex: 0 0 267px;
+        height: 400px;
+    }
+    body.page-home .order-button {
+    position: absolute;
+        top: 560px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: rgb(91, 24, 35);
+        color: #fff;
+        padding: 12px 28px;
+        border: none;
+        border-radius: 40px;
+        font-size: 1rem;
+        font-family: 'Outfit', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-decoration: none;
+        z-index: 5;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        width: 55%;
+}
+
+body.page-home .order-button:hover {
+    background-color: #3d0e15;
+    transform: translateX(-50%) scale(1.05);
+}
+    body.page-home .hero-overlay {
+        position: relative;
+        margin-top: 100px;
+        z-index: 2;
+        left: 0px;
+    }
+
+}
+  
