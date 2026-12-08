@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Carousel from '../components/Carousel';
+import Flipbook from '../components/Flipbook';
 import { usePage } from '../hooks/usePage';
 
 const photos = ['poza4.jpg', 'poza6.jpg', 'poza2.jpg', 'poza 1.png', 'poza3.jpg', 'poza5.jpg'];
@@ -12,7 +13,16 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="hero">
         <div className="hero-title-container">
-          <Link to="/comanda" className="order-button">COMANDĂ CARTEA</Link>
+          <a
+            href="#rasfoieste"
+            className="order-button"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('rasfoieste')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            RĂSFOIEȘTE CARTEA
+          </a>
           <h1 className="hero-title">STIGMAT</h1>
           <div className="hero-overlay1"><img src="/coperta3.png" alt="Coperta cartii" className="coperta" /></div>
           <div className="hero-overlay">
@@ -26,6 +36,14 @@ export default function HomePage() {
 
       {/* Carousel Section */}
       <Carousel photos={photos} />
+
+      {/* Răsfoiește cartea (Heyzine) + comanda */}
+      <section id="rasfoieste" className="flipbook-section">
+        <Flipbook url="https://heyzine.com/flip-book/066cd3b23b.html" />
+        <div className="flipbook-actions">
+          <Link to="/comanda" className="flipbook-order-button">COMANDĂ CARTEA</Link>
+        </div>
+      </section>
 
       {/* Author Section */}
       <section className="section1">

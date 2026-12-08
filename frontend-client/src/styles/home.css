@@ -809,3 +809,36 @@ body.page-home .order-button:hover {
 
 }
   
+/* ---- Cartea răsfoibilă (Heyzine) și butonul de comandă de sub ea ---- */
+body.page-home .flipbook-section {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 0 5%;
+    scroll-margin-top: 2rem;
+}
+
+body.page-home .flipbook-actions {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* Același stil ca butonul de sus al paginii */
+body.page-home .flipbook-order-button {
+    display: inline-block;
+    background-color: rgb(91, 24, 35);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+body.page-home .flipbook-order-button:hover {
+    background-color: #3d0e15;
+    transform: scale(1.05);
+}

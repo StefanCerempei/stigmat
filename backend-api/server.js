@@ -35,11 +35,14 @@ app.use(
         contentSecurityPolicy: {
             useDefaults: true,
             directives: {
-                'script-src': ["'self'"],
+                // Heyzine: cartea răsfoibilă de pe pagina principală
+                'script-src': ["'self'", 'https://heyzine.com', 'https://*.heyzine.com'],
+                'frame-src': ['https://heyzine.com', 'https://*.heyzine.com'],
+                'connect-src': ["'self'", 'https://heyzine.com', 'https://*.heyzine.com'],
                 // Fonturile site-ului vin de la Google Fonts, ca pe site-ul vechi
-                'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+                'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://heyzine.com', 'https://*.heyzine.com'],
                 'font-src': ["'self'", 'https://fonts.gstatic.com'],
-                'img-src': ["'self'", 'data:']
+                'img-src': ["'self'", 'data:', 'https://heyzine.com', 'https://*.heyzine.com']
             }
         },
         crossOriginEmbedderPolicy: false
