@@ -1,5 +1,0 @@
-RewriteEngine On
-
-# Redirect www to non-www
-RewriteCond %{HTTP_HOST} ^www\.stigmat\.shop [NC]
-RewriteRule ^(.*)$ https://stigmat.shop/$1 [L,R=301]

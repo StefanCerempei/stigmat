@@ -1,0 +1,232 @@
+/* Stilul original din comanda.html, neschimbat, limitat la paginile de comandă prin body.page-comanda. */
+
+    body.page-comanda * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body.page-comanda {
+      font-family: sans-serif; /* pe pagina veche fontul Outfit nu era încărcat aici, deci se vedea fontul sans-serif implicit */
+      background: #e7e2eb;
+      height: 100%;
+    }
+
+    body.page-comanda .container {
+      max-width: 1100px;
+      min-height: 90vh;
+      margin: 5vh auto;
+      display: flex;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    body.page-comanda .sidebar {
+      width: 40%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    body.page-comanda .sidebar img {
+      width: 80%;
+      max-width: 300px;
+      object-fit: cover;
+      box-shadow: 15px 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    body.page-comanda .form-section {
+      width: 60%;
+      background: #fff4f7;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.page-comanda .form-section h2 {
+      color: #4c2c40;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    body.page-comanda .form-section p {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    body.page-comanda form {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    body.page-comanda .form-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+
+    body.page-comanda .form-single {
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+
+    body.page-comanda label {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: block;
+      color: #333;
+    }
+
+    body.page-comanda input, body.page-comanda textarea, body.page-comanda select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    body.page-comanda input:invalid, body.page-comanda textarea:invalid, body.page-comanda select:invalid {
+      border-color: #ff6b6b;
+    }
+
+    body.page-comanda textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    body.page-comanda .form-footer {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      width: 100%;
+    }
+
+    body.page-comanda button {
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      min-width: 150px;
+    }
+
+    body.page-comanda .btn-back {
+      background: #e5dce2;
+      color: #333;
+    }
+
+    body.page-comanda .btn-next {
+      background: #2e294e;
+      color: white;
+    }
+
+    body.page-comanda .btn-next:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    body.page-comanda .price-summary {
+      background: #f8e8ee;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1.5rem;
+      width: 100%;
+    }
+
+    body.page-comanda .price-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    body.page-comanda .price-total {
+      font-weight: bold;
+      font-size: 1.1rem;
+      border-top: 1px solid #ddd;
+      padding-top: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    body.page-comanda .free-shipping {
+      color: green;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    body.page-comanda .error-message {
+      color: #ff6b6b;
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      body.page-comanda .container {
+        flex-direction: column;
+        margin: 1rem auto;
+        height: auto;
+        min-height: auto;
+      }
+
+      body.page-comanda .sidebar, body.page-comanda .form-section {
+        width: 100%;
+        padding: 1.5rem;
+      }
+
+      body.page-comanda .sidebar {
+        padding-top: 2rem;
+      }
+
+      body.page-comanda .sidebar img {
+        width: 60%;
+        margin: 0 auto;
+      }
+
+      body.page-comanda form {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      body.page-comanda .form-group {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      body.page-comanda .form-footer {
+        flex-wrap: wrap;
+      }
+
+      body.page-comanda button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body.page-comanda .container {
+        margin: 0;
+        border-radius: 0;
+      }
+
+      body.page-comanda .sidebar, body.page-comanda .form-section {
+        padding: 1rem;
+      }
+
+      body.page-comanda .sidebar img {
+        width: 80%;
+      }
+
+      body.page-comanda .price-summary {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  

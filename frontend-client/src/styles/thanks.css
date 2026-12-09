@@ -1,0 +1,6 @@
+body.page-comanda .thanks { justify-content: center; text-align: center; }
+body.page-comanda .thanks h2 { margin-bottom: 1.5rem; }
+body.page-comanda .thanks p { margin: 0 auto 1rem; max-width: 460px; line-height: 1.6; text-align: center; }
+body.page-comanda .order-number { background: #f8e8ee; padding: 1rem; border-radius: 10px; }
+body.page-comanda .thanks .btn-next { display: inline-block; padding: 0.75rem 2rem; border-radius: 10px; text-decoration: none; }
+body.page-comanda .thanks .btn-back { display: inline-block; padding: 0.75rem 2rem; border-radius: 10px; text-decoration: none; color: #333; min-width: 150px; }
